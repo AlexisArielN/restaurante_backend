@@ -6,7 +6,7 @@ class MesaController {
             const mesas = await Mesa.findAll();
             res.json(mesas);
         } catch (error) {
-            res.status(500).json({error: err.message});
+            res.status(500).json({error: error.message});
         }
     }
 
@@ -19,16 +19,25 @@ class MesaController {
             }
             res.json(mesa);
         } catch (error) {
-            res.status(500).json({error: err.message});
+            res.status(500).json({error: error.message});
         }
     }
 
     static async crear(req, res) {
         try {
-            const nuevaMesa = await Mesa.create(req.body);
+            const { numero, estado } = req.body;
+            
+            if (!numero) {
+                return res.status(400).json({ error: 'El número de mesa es requerido' });
+            }
+            
+            const nuevaMesa = await Mesa.create({ 
+                numero, 
+                estado: estado !== undefined ? estado : false 
+            });
             res.status(201).json(nuevaMesa);
         } catch (error) {
-            res.status(500).json({ error: err.message });   
+            res.status(500).json({ error: error.message });
         }
     }
 
@@ -41,7 +50,7 @@ class MesaController {
             const mesaActualizada = await mesa.update(req.body);
             res.json(mesaActualizada);
         } catch (error) {
-            res.status(500).json({error: err.message});
+            res.status(500).json({error: error.message});
         }
     }
 
@@ -54,7 +63,7 @@ class MesaController {
             await mesa.destroy();
             res.status(204).send();
         } catch (error) {
-            res.status(500).json({error: err.message});
+            res.status(500).json({error: error.message});
         }
     }
 }
