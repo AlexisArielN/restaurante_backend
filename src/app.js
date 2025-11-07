@@ -3,6 +3,7 @@ const platoRoutes = require('./routes/platoRoutes');
 const presaRoutes = require('./routes/presaRoutes');
 const mesaRoutes = require('./routes/MesaRoutes');
 const platoPresaRoutes = require('./routes/platoPresaRoutes');
+const pedidoRoutes = require('./routes/PedidoRoutes');
 
 const app = express();
 
@@ -13,6 +14,7 @@ app.use('/api', platoRoutes);
 app.use('/api', presaRoutes);
 app.use('/api', platoPresaRoutes);
 app.use('/api', mesaRoutes);
+app.use('/api', pedidoRoutes);
 
 app.get('/', (req, res) => {
     res.json({ message: 'API de Restaurante' });
